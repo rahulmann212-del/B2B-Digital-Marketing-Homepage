@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#E9EBEF;color:#3D4457;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:#CA5995;text-decoration:none}
+  a:hover{color:#B4437E}
+  h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;color:#1D2433;margin:0;letter-spacing:-0.02em;line-height:1.1}
+  p{margin:0}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</helmet>
+
+<section style="padding:56px 56px 90px;display:flex;flex-direction:column;gap:14px">
+  <div style="font-family:'Space Grotesk';font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8A92A1">Turn 1 — five ways to present "The Questions We Ask"</div>
+  <div style="display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start">
+
+    <!-- ============ 1a · STRATEGY CANVAS ============ -->
+    <div id="1a" style="position:relative;width:1160px;background:#FAFBFD;border:1px solid #E4E7EC;border-radius:22px;padding:64px 60px 60px;box-shadow:0 30px 70px -40px rgba(29,36,51,.35)">
+      <div style="position:absolute;top:26px;left:28px;font-family:'Space Grotesk';font-size:12px;font-weight:600;letter-spacing:.06em;color:#CA5995;background:#FBF1F7;padding:5px 12px;border-radius:20px">1a · Strategy Canvas</div>
+      <div style="position:absolute;top:30px;right:34px;font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A6ADBA">Diagnosis, not assumptions</div>
+      <div style="max-width:760px;margin:26px 0 44px">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#CA5995">How we begin</span>
+        <h2 style="font-size:33px;font-weight:700;margin-top:14px;text-wrap:balance">The Questions We Ask Before We Recommend Anything</h2>
+        <p style="font-size:16px;color:#4A5265;margin-top:16px;text-wrap:pretty">We believe better strategies begin with better questions. Before discussing SEO, content, or digital marketing, we first seek to understand why your business isn't being discovered, trusted, or considered by the right buyers.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 52px">
+        <sc-for list="{{ qa }}" as="item" hint-placeholder-count="6">
+          <div style="display:flex;gap:20px;align-items:flex-start;padding:22px 18px;border-top:1px solid #ECEEF2;border-radius:10px;transition:all .22s ease;{{ item.hl }}" onMouseEnter="{{ item.on }}" onMouseLeave="{{ clr }}">
+            <span style="font-family:'Space Grotesk';font-weight:700;font-size:15px;color:#C2C8D2;padding-top:3px;transition:color .22s ease;{{ item.nc }}">{{ item.n }}</span>
+            <div style="flex:1">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px"><path d="{{ item.d }}"></path></svg>
+                <h3 style="font-size:16px;font-weight:600;color:#1D2433;line-height:1.36">{{ item.q }}</h3>
+              </div>
+              <p style="overflow:hidden;max-height:0;opacity:0;font-size:13.5px;color:#6A7180;line-height:1.55;transition:all .3s ease;{{ item.insHl }}">{{ item.ins }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:48px;border-radius:16px;background:#1D2433;padding:46px 48px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:36px;color:#fff;letter-spacing:-.02em;line-height:1.05">We don't start with <span style="color:#CA5995">SEO.</span></div>
+        <div style="font-size:16.5px;color:#B7BECC;max-width:660px">We start by understanding why buyers aren't discovering your business.</div>
+      </div>
+    </div>
+
+    <!-- ============ 1b · INVESTIGATION BOARD ============ -->
+    <div id="1b" style="position:relative;width:1160px;background:#FAFBFD;border:1px solid #E4E7EC;border-radius:22px;padding:64px 60px 60px;box-shadow:0 30px 70px -40px rgba(29,36,51,.35)">
+      <div style="position:absolute;top:26px;left:28px;font-family:'Space Grotesk';font-size:12px;font-weight:600;letter-spacing:.06em;color:#CA5995;background:#FBF1F7;padding:5px 12px;border-radius:20px">1b · Investigation Board</div>
+      <div style="position:absolute;top:30px;right:34px;font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A6ADBA">Diagnosis, not assumptions</div>
+      <div style="max-width:760px;margin:26px 0 24px">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#CA5995">How we begin</span>
+        <h2 style="font-size:33px;font-weight:700;margin-top:14px;text-wrap:balance">The Questions We Ask Before We Recommend Anything</h2>
+        <p style="font-size:16px;color:#4A5265;margin-top:16px;text-wrap:pretty">We believe better strategies begin with better questions. Hover any thread to open the diagnostic behind it.</p>
+      </div>
+      <div style="position:relative;width:100%;max-width:660px;margin:8px auto 0;aspect-ratio:1/0.66">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0">
+          <sc-for list="{{ qb }}" as="ln" hint-placeholder-count="6">
+            <line x1="50" y1="50" x2="{{ ln.lx }}" y2="{{ ln.ly }}" vector-effect="non-scaling-stroke" style="transition:all .22s ease;{{ ln.line }}"></line>
+          </sc-for>
+        </svg>
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:172px;height:172px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#ffffff,#F4F5F8);border:1px solid #E4E7EC;box-shadow:0 22px 50px -20px rgba(29,36,51,.3);display:grid;place-items:center;text-align:center;padding:26px;z-index:2">
+          <div>
+            <div style="font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#CA5995">{{ bLabel }}</div>
+            <div style="font-size:13px;color:#3D4457;line-height:1.42;margin-top:9px">{{ bCenter }}</div>
+          </div>
+        </div>
+        <sc-for list="{{ qb }}" as="item" hint-placeholder-count="6">
+          <div style="position:absolute;left:{{ item.x }};top:{{ item.y }};transform:translate(-50%,-50%);z-index:1">
+            <div style="width:86px;padding:14px 8px;border-radius:16px;background:#fff;border:1px solid #E7E9EE;box-shadow:0 6px 16px -8px rgba(29,36,51,.16);display:flex;flex-direction:column;align-items:center;gap:7px;cursor:default;transition:all .22s ease;{{ item.hl }}" onMouseEnter="{{ item.on }}" onMouseLeave="{{ clr }}">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ item.d }}"></path></svg>
+              <span style="font-family:'Space Grotesk';font-size:11px;font-weight:600;letter-spacing:.06em;color:#8A92A1">Q{{ item.n }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:52px;border-radius:16px;background:#1D2433;padding:46px 48px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:36px;color:#fff;letter-spacing:-.02em;line-height:1.05">We don't start with <span style="color:#CA5995">SEO.</span></div>
+        <div style="font-size:16.5px;color:#B7BECC;max-width:660px">We start by understanding why buyers aren't discovering your business.</div>
+      </div>
+    </div>
+
+    <!-- ============ 1c · INTELLIGENCE DASHBOARD ============ -->
+    <div id="1c" style="position:relative;width:1160px;background:radial-gradient(130% 110% at 20% 0%,#232C3E,#12171F);border-radius:22px;padding:64px 60px 60px;box-shadow:0 30px 70px -40px rgba(0,0,0,.55)">
+      <div style="position:absolute;top:26px;left:28px;font-family:'Space Grotesk';font-size:12px;font-weight:600;letter-spacing:.06em;color:#F7CDE4;background:rgba(202,89,149,.18);padding:5px 12px;border-radius:20px">1c · Intelligence Dashboard</div>
+      <div style="position:absolute;top:30px;right:34px;font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6B7488">Diagnosis, not assumptions</div>
+      <div style="max-width:760px;margin:26px 0 40px">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E58DBB">How we begin</span>
+        <h2 style="font-size:33px;font-weight:700;margin-top:14px;text-wrap:balance;color:#F4F6FA">The Questions We Ask Before We Recommend Anything</h2>
+        <p style="font-size:16px;color:#A8B0C0;margin-top:16px;text-wrap:pretty">We believe better strategies begin with better questions. Before discussing SEO, content, or digital marketing, we first seek to understand why your business isn't being discovered, trusted, or considered by the right buyers.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <sc-for list="{{ qc }}" as="item" hint-placeholder-count="6">
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px;background:rgba(255,255,255,.03);cursor:default;transition:all .22s ease;{{ item.hl }}" onMouseEnter="{{ item.on }}" onMouseLeave="{{ clr }}">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E58DBB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ item.d }}"></path></svg>
+              <span style="font-family:'Space Grotesk';font-size:11px;font-weight:600;letter-spacing:.14em;color:#6B7488">Q-{{ item.n }}</span>
+            </div>
+            <h3 style="font-size:15.5px;font-weight:600;color:#EAECF2;line-height:1.42;margin-top:18px">{{ item.q }}</h3>
+            <p style="overflow:hidden;max-height:0;opacity:0;font-size:13px;color:#98A1B4;line-height:1.55;transition:all .3s ease;{{ item.insHl }}">{{ item.ins }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:44px;border-radius:16px;background:#F5F6F8;padding:46px 48px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:36px;color:#1D2433;letter-spacing:-.02em;line-height:1.05">We don't start with <span style="color:#CA5995">SEO.</span></div>
+        <div style="font-size:16.5px;color:#5A6172;max-width:660px">We start by understanding why buyers aren't discovering your business.</div>
+      </div>
+    </div>
+
+    <!-- ============ 1d · DISCOVERY BLUEPRINT ============ -->
+    <div id="1d" style="position:relative;width:1160px;background:#FAFBFD;background-image:linear-gradient(#EDEFF3 1px,transparent 1px),linear-gradient(90deg,#EDEFF3 1px,transparent 1px);background-size:28px 28px;border:1px solid #E4E7EC;border-radius:22px;padding:64px 60px 60px;box-shadow:0 30px 70px -40px rgba(29,36,51,.35)">
+      <div style="position:absolute;top:26px;left:28px;font-family:'Space Grotesk';font-size:12px;font-weight:600;letter-spacing:.06em;color:#CA5995;background:#FBF1F7;padding:5px 12px;border-radius:20px">1d · Discovery Blueprint</div>
+      <div style="position:absolute;top:30px;right:34px;font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A6ADBA">Diagnosis, not assumptions</div>
+      <div style="max-width:760px;margin:26px 0 34px">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#CA5995">How we begin</span>
+        <h2 style="font-size:33px;font-weight:700;margin-top:14px;text-wrap:balance">The Questions We Ask Before We Recommend Anything</h2>
+        <p style="font-size:16px;color:#4A5265;margin-top:16px;text-wrap:pretty">We believe better strategies begin with better questions. Before discussing SEO, content, or digital marketing, we first seek to understand why your business isn't being discovered, trusted, or considered by the right buyers.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;max-width:900px">
+        <sc-for list="{{ qd }}" as="item" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:56px 40px 1fr;gap:20px;align-items:start;padding:24px 6px;border-top:1px dashed #D3D9E1;cursor:default" onMouseEnter="{{ item.on }}" onMouseLeave="{{ clr }}">
+            <span style="font-family:'Space Grotesk';font-size:12px;font-weight:600;letter-spacing:.08em;color:#9AA2B1;padding-top:5px">Q.{{ item.n }}</span>
+            <div style="height:1.5px;background:#CBD2DC;width:22px;margin-top:14px;transition:all .24s ease;{{ item.lead }}"></div>
+            <div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:3px"><path d="{{ item.d }}"></path></svg>
+                <h3 style="font-size:17px;font-weight:600;line-height:1.34;transition:color .22s ease;{{ item.hl }}">{{ item.q }}</h3>
+              </div>
+              <p style="overflow:hidden;max-height:0;opacity:0;font-size:13.5px;color:#6A7180;line-height:1.55;transition:all .3s ease;{{ item.insHl }}">{{ item.ins }}</p>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:30px;display:flex;justify-content:flex-end">
+        <div style="border:1px solid #D3D9E1;background:rgba(250,251,253,.8);border-radius:8px;padding:12px 18px;font-family:'Space Grotesk';font-size:11px;letter-spacing:.08em;color:#8A92A1;text-transform:uppercase">GINLIC · Discovery Blueprint · Rev. 01</div>
+      </div>
+      <div style="margin-top:24px;border-radius:16px;background:#1D2433;padding:46px 48px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:36px;color:#fff;letter-spacing:-.02em;line-height:1.05">We don't start with <span style="color:#CA5995">SEO.</span></div>
+        <div style="font-size:16.5px;color:#B7BECC;max-width:660px">We start by understanding why buyers aren't discovering your business.</div>
+      </div>
+    </div>
+
+    <!-- ============ 1e · WORKSHOP INDEX ============ -->
+    <div id="1e" style="position:relative;width:1160px;background:#FAFBFD;border:1px solid #E4E7EC;border-radius:22px;padding:72px 72px 64px;box-shadow:0 30px 70px -40px rgba(29,36,51,.35)">
+      <div style="position:absolute;top:26px;left:28px;font-family:'Space Grotesk';font-size:12px;font-weight:600;letter-spacing:.06em;color:#CA5995;background:#FBF1F7;padding:5px 12px;border-radius:20px">1e · Workshop Index</div>
+      <div style="position:absolute;top:30px;right:34px;font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A6ADBA">Diagnosis, not assumptions</div>
+      <div style="max-width:720px;margin:22px 0 40px">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#CA5995">How we begin</span>
+        <h2 style="font-size:30px;font-weight:700;margin-top:14px;text-wrap:balance">The Questions We Ask Before We Recommend Anything</h2>
+        <p style="font-size:16px;color:#4A5265;margin-top:16px;text-wrap:pretty">We believe better strategies begin with better questions. Before discussing SEO, content, or digital marketing, we first seek to understand why your business isn't being discovered, trusted, or considered by the right buyers.</p>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ qe }}" as="item" hint-placeholder-count="6">
+          <div style="padding:26px 0;border-top:1px solid #ECEEF2;cursor:default" onMouseEnter="{{ item.on }}" onMouseLeave="{{ clr }}">
+            <div style="display:flex;align-items:baseline;gap:24px">
+              <span style="font-family:'Space Grotesk';font-size:14px;font-weight:600;color:#CA5995;flex:none;width:32px">{{ item.n }}</span>
+              <h3 style="font-family:'Space Grotesk';font-size:27px;font-weight:600;line-height:1.22;letter-spacing:-.01em;transition:color .24s ease;{{ item.hl }}">{{ item.q }}</h3>
+            </div>
+            <p style="overflow:hidden;max-height:0;opacity:0;margin-left:56px;font-size:15px;color:#6A7180;line-height:1.55;transition:all .32s ease;{{ item.insHl }}">{{ item.ins }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:46px;border-radius:16px;background:#1D2433;padding:48px 50px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:40px;color:#fff;letter-spacing:-.02em;line-height:1.05">We don't start with <span style="color:#CA5995">SEO.</span></div>
+        <div style="font-size:17px;color:#B7BECC;max-width:680px">We start by understanding why buyers aren't discovering your business.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { hc: null, hi: null };
+  renderVals() {
+    const st = this.state;
+    const A = (c, i) => st.hc === c && st.hi === i;
+    const dim = (c, i) => st.hc === c && st.hi != null && st.hi !== i;
+    const set = (c, i) => () => this.setState({ hc: c, hi: i });
+    const clr = () => this.setState({ hc: null, hi: null });
+
+    const QS = [
+      { n: '01', q: 'Can your ideal buyers actually find you?', ins: 'Gaps in search and AI answers quietly remove you from the consideration set.', d: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20.5 20.5 16 16' },
+      { n: '02', q: 'If they find you, do they immediately understand your expertise?', ins: 'Clarity of positioning decides whether a visit becomes genuine interest.', d: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.9 1 .9 1.6h5.2c0-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z' },
+      { n: '03', q: 'Would they trust your business enough to shortlist you?', ins: 'Trust signals decide who makes the shortlist before a conversation begins.', d: 'M12 3 5 6v5c0 4 3 6.6 7 8 4-1.4 7-4 7-8V6zM9 11.5l2 2 4-4' },
+      { n: '04', q: 'What digital evidence supports your claims?', ins: 'Proof — data, cases, credentials — converts assertion into credibility.', d: 'M7 3h7l5 5v13H7zM14 3v6h6' },
+      { n: '05', q: 'Where are competitors becoming more visible than you?', ins: 'Share of visibility shifts continuously; blind spots compound in silence.', d: 'M3 17 10 10l4 4 7-7M15 7h6v6' },
+      { n: '06', q: 'Which buying-stage questions remain unanswered?', ins: 'Unanswered questions send buyers to whoever answers them first.', d: 'M4 4h16v12H8l-4 4z' },
+    ];
+
+    const qa = QS.map((it, i) => ({ ...it, on: set('a', i),
+      hl: A('a', i) ? 'background:#FBF1F7;box-shadow:inset 3px 0 0 #CA5995;' : (dim('a', i) ? 'opacity:.5;' : ''),
+      nc: A('a', i) ? 'color:#CA5995;' : '',
+      insHl: A('a', i) ? 'opacity:1;max-height:60px;margin-top:10px;' : '' }));
+
+    const angs = [-90, -30, 30, 90, 150, 210];
+    const pos = angs.map(a => ({ x: 50 + 40 * Math.cos(a * Math.PI / 180), y: 50 + 42 * Math.sin(a * Math.PI / 180) }));
+    const qb = QS.map((it, i) => ({ ...it, on: set('b', i), x: pos[i].x + '%', y: pos[i].y + '%', lx: pos[i].x, ly: pos[i].y,
+      hl: A('b', i) ? 'border-color:#CA5995;box-shadow:0 14px 32px -12px rgba(202,89,149,.5);transform:scale(1.07);' : (dim('b', i) ? 'opacity:.4;' : ''),
+      line: A('b', i) ? 'stroke:#CA5995;stroke-width:1.6;' : (dim('b', i) ? 'stroke:#E1E5EC;stroke-width:1;opacity:.5;' : 'stroke:#D4DAE3;stroke-width:1;') }));
+    const bHi = st.hc === 'b' && st.hi != null;
+    const bCenter = bHi ? QS[st.hi].q : 'Six diagnostic questions we work through before recommending anything.';
+    const bLabel = bHi ? ('Question ' + QS[st.hi].n) : 'Discovery';
+
+    const qc = QS.map((it, i) => ({ ...it, on: set('c', i),
+      hl: A('c', i) ? 'border-color:rgba(202,89,149,.65);background:rgba(202,89,149,.1);' : (dim('c', i) ? 'opacity:.45;' : ''),
+      insHl: A('c', i) ? 'opacity:1;max-height:64px;margin-top:12px;' : '' }));
+
+    const qd = QS.map((it, i) => ({ ...it, on: set('d', i),
+      hl: A('d', i) ? 'color:#CA5995;' : (dim('d', i) ? 'color:#AEB5C1;' : ''),
+      lead: A('d', i) ? 'background:#CA5995;width:52px;' : '',
+      insHl: A('d', i) ? 'opacity:1;max-height:60px;margin-top:10px;' : '' }));
+
+    const qe = QS.map((it, i) => ({ ...it, on: set('e', i),
+      hl: A('e', i) ? 'color:#1D2433;' : (dim('e', i) ? 'color:#C2C8D2;' : ''),
+      insHl: A('e', i) ? 'opacity:1;max-height:56px;margin-top:8px;' : '' }));
+
+    return { qa, qb, qc, qd, qe, bCenter, bLabel, clr };
+  }
+}
+</script>
+</body>
+</html>

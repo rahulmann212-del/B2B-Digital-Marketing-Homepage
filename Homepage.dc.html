@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#FAFBFD;color:#3D4457;font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:#CA5995;text-decoration:none}
+  a:hover{color:#B4437E}
+  h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;color:#1D2433;margin:0;letter-spacing:-0.02em;line-height:1.08}
+  p{margin:0}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes rise{0%{transform:scaleY(.35)}100%{transform:scaleY(1)}}
+  @keyframes drift1{0%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-40px) scale(1.12)}66%{transform:translate(-30px,30px) scale(.94)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes drift2{0%{transform:translate(0,0) scale(1)}33%{transform:translate(-50px,40px) scale(1.08)}66%{transform:translate(40px,-25px) scale(.9)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes drift3{0%{transform:translate(0,0) scale(1)}50%{transform:translate(35px,45px) scale(1.15)}100%{transform:translate(0,0) scale(1)}}
+  @keyframes shimmer{0%,100%{opacity:.55}50%{opacity:.9}}
+  @keyframes auroraSpin{0%{transform:rotate(0deg) scale(1.3)}100%{transform:rotate(360deg) scale(1.3)}}
+  @keyframes sheen{0%{transform:translateX(-30%)}100%{transform:translateX(130%)}}
+  @keyframes floatUp{0%{transform:translateY(0);opacity:0}10%{opacity:.7}90%{opacity:.7}100%{transform:translateY(-320px);opacity:0}}
+  @keyframes radarSweep{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  @keyframes fwspin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important}}
+</style>
+</helmet>
+
+<div style="max-width:1240px;margin:0 auto;padding:0 32px">
+
+  <!-- NAV -->
+  <nav style="display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:sticky;top:0;background:rgba(250,251,253,.82);backdrop-filter:blur(10px);z-index:50">
+    <a href="#" style="display:flex;align-items:center;color:#1D2433">
+      <img src="uploads/LOGO-GINLIC.svg" alt="GINLIC" style="height:57px;display:block">
+    </a>
+    <div style="display:flex;align-items:center;gap:34px">
+      <div style="display:flex;gap:30px;font-size:14.5px;font-weight:500">
+        <a href="#services" style="color:#3D4457">Services</a>
+      </div>
+      <a href="#cta" style="font-family:'Space Grotesk';font-weight:600;font-size:14.5px;color:#06342C;background:#00E0BA;padding:11px 20px;border-radius:9px;box-shadow:0 8px 20px rgba(0,224,186,.3);transition:background .15s" style-hover="background:#00C4A2">Book a Growth Audit</a>
+    </div>
+  </nav>
+
+  <!-- HERO BANNER -->
+  <header style="position:relative;margin-top:20px;border-radius:28px;overflow:hidden;background:#FAF3F8;min-height:560px;display:grid;place-items:center;text-align:center;padding:96px 40px">
+    <!-- soothing animated background -->
+    <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+      <div style="position:absolute;top:-120px;left:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#F2C4DD 0%,rgba(242,196,221,0) 68%);filter:blur(20px);animation:drift1 22s ease-in-out infinite"></div>
+      <div style="position:absolute;top:40px;right:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#B7ECEF 0%,rgba(183,236,239,0) 68%);filter:blur(24px);animation:drift2 26s ease-in-out infinite"></div>
+      <div style="position:absolute;bottom:-160px;left:38%;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,#B9F5E8 0%,rgba(185,245,232,0) 68%);filter:blur(22px);animation:drift3 30s ease-in-out infinite"></div>
+      <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,rgba(255,255,255,0) 40%,rgba(250,243,248,.6) 100%);animation:shimmer 12s ease-in-out infinite"></div>
+      <!-- slow rotating aurora -->
+      <div style="position:absolute;top:50%;left:50%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:conic-gradient(from 0deg,rgba(242,196,221,.45),rgba(183,236,239,.35),rgba(185,245,232,.4),rgba(242,196,221,.45));filter:blur(70px);opacity:.5;animation:auroraSpin 48s linear infinite"></div>
+      <!-- diagonal sheen sweep -->
+      <div style="position:absolute;top:-40%;bottom:-40%;left:0;width:34%;transform:skewX(-14deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(6px);animation:sheen 9s ease-in-out infinite"></div>
+      <!-- drifting particles -->
+      <div style="position:absolute;left:18%;bottom:-14px;width:8px;height:8px;border-radius:50%;background:rgba(202,89,149,.5);animation:floatUp 15s ease-in infinite"></div>
+      <div style="position:absolute;left:44%;bottom:-14px;width:6px;height:6px;border-radius:50%;background:rgba(0,196,162,.55);animation:floatUp 18s ease-in 3s infinite"></div>
+      <div style="position:absolute;left:68%;bottom:-14px;width:9px;height:9px;border-radius:50%;background:rgba(111,209,215,.5);animation:floatUp 21s ease-in 6s infinite"></div>
+      <div style="position:absolute;left:82%;bottom:-14px;width:5px;height:5px;border-radius:50%;background:rgba(202,89,149,.45);animation:floatUp 17s ease-in 9s infinite"></div>
+    </div>
+
+    <div style="position:relative;max-width:880px">
+      <div style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#A03A6F;background:rgba(255,255,255,.7);border:1px solid #F2D2E2;padding:6px 13px;border-radius:99px;margin-bottom:28px;backdrop-filter:blur(4px)">
+        <span style="width:6px;height:6px;border-radius:99px;background:#00C4A2;box-shadow:0 0 0 3px rgba(0,224,186,.22)"></span>
+        <span style="white-space:nowrap">B2B growth partner</span>
+      </div>
+      <h2 style="font-size:60px;font-weight:700;letter-spacing:-0.02em;text-wrap:balance">Helping B2B Businesses Grow with <span style="color:#CA5995">Data-Driven Marketing</span></h2>
+      <p style="font-size:20px;color:#4A5265;margin:26px auto 0;max-width:640px;text-wrap:pretty">Empower your business with digital marketing strategies built on market insights, performance data, and continuous optimization to drive long-term growth.</p>
+      <div style="display:flex;gap:14px;margin-top:38px;align-items:center;justify-content:center;flex-wrap:wrap">
+        <a href="#cta" style="font-family:'Space Grotesk';font-weight:600;font-size:16px;color:#06342C;background:#00E0BA;padding:15px 28px;border-radius:11px;box-shadow:0 12px 28px rgba(0,224,186,.32);transition:.15s" style-hover="background:#00C4A2;transform:translateY(-1px)">Book a Growth Audit</a>
+        <a href="#process" style="font-family:'Space Grotesk';font-weight:600;font-size:16px;color:#1D2433;background:rgba(255,255,255,.8);border:1px solid #E7E9EE;padding:15px 26px;border-radius:11px;transition:.15s;backdrop-filter:blur(4px)" style-hover="border-color:#F2D2E2;color:#CA5995">See how we work →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- THE VISIBILITY GAP -->
+  <section id="approach" style="padding:96px 0 40px;scroll-margin-top:80px">
+    <div style="background:#14171F;border:1px solid rgba(255,255,255,.08);border-radius:26px;box-shadow:0 30px 70px -30px rgba(0,0,0,.5);padding:52px 52px 46px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-100px;right:-60px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(202,89,149,.22),rgba(202,89,149,0) 70%);pointer-events:none"></div>
+      <div style="position:absolute;bottom:-120px;left:12%;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(111,209,215,.14),rgba(111,209,215,0) 70%);pointer-events:none"></div>
+
+      <div style="position:relative;max-width:720px">
+        <h2 style="font-size:36px;font-weight:700;color:#F5F6F8;text-wrap:balance">The Online Visibility Gap</h2>
+        <p style="font-size:16.5px;color:#AEB4C0;margin-top:14px;text-wrap:pretty">Every day, potential buyers research companies like yours. The difference between winning and losing often comes down to one question: <em style="color:#F5F6F8;font-style:italic">were you visible before the buying decision began?</em></p>
+      </div>
+
+      <div style="position:relative;display:grid;grid-template-columns:300px 1fr;gap:52px;align-items:center;margin-top:40px">
+        <div>
+          <svg width="100%" viewBox="0 0 400 400" style="display:block;max-width:300px;margin:0 auto">
+            <g transform="translate(200,200)">
+              <circle r="190" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="1.5" stroke-dasharray="3 6"></circle>
+              <circle r="162" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="1.5"></circle>
+              <circle r="120" fill="none" stroke="rgba(255,255,255,.34)" stroke-width="1.5"></circle>
+              <circle r="78" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.75"></circle>
+              <circle r="36" fill="rgba(240,169,204,.16)" stroke="#F0A9CC" stroke-width="2.25"></circle>
+              <g style="animation:radarSweep 9s linear infinite;transform-origin:0 0">
+                <path d="M0 0 L190 0 A190 190 0 0 1 155 110 Z" fill="rgba(111,209,215,.16)"></path>
+                <line x1="0" y1="0" x2="190" y2="0" stroke="#6FD1D7" stroke-width="1.5"></line>
+              </g>
+              <circle r="3.5" fill="#F0A9CC"></circle>
+            </g>
+            <g font-family="Space Grotesk" font-weight="700" font-size="12">
+              <circle cx="200" cy="10" r="11" fill="#14171F" stroke="rgba(255,255,255,.28)" stroke-width="1.5"></circle><text x="200" y="14" text-anchor="middle" fill="#8B93A3">1</text>
+              <circle cx="200" cy="38" r="11" fill="#14171F" stroke="rgba(255,255,255,.4)" stroke-width="1.5"></circle><text x="200" y="42" text-anchor="middle" fill="#AEB4C0">2</text>
+              <circle cx="200" cy="80" r="11" fill="#14171F" stroke="rgba(255,255,255,.6)" stroke-width="1.5"></circle><text x="200" y="84" text-anchor="middle" fill="#D6DAE1">3</text>
+              <circle cx="200" cy="122" r="11" fill="#14171F" stroke="rgba(255,255,255,.85)" stroke-width="1.5"></circle><text x="200" y="126" text-anchor="middle" fill="#F5F6F8">4</text>
+              <circle cx="200" cy="164" r="12" fill="#F0A9CC"></circle><text x="200" y="168.5" text-anchor="middle" fill="#3A1226">5</text>
+            </g>
+            <text x="200" y="392" text-anchor="middle" font-family="Space Grotesk" font-weight="600" font-size="10.5" letter-spacing="1.5" fill="#5B6270">INVISIBLE · WHERE MOST BEGIN</text>
+          </svg>
+          <p style="font-size:12.5px;color:#7C8494;text-align:center;margin-top:8px;max-width:300px;margin-left:auto;margin-right:auto;text-wrap:pretty">A target, not a ladder. The bullseye is being <strong style="color:#AEB4C0;font-weight:600">chosen</strong> — most vendors never move past ring&nbsp;1.</p>
+        </div>
+
+        <div>
+          <span style="font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F0A9CC">The cost of invisibility</span>
+          <h3 style="font-size:23px;font-weight:700;margin-top:8px;line-height:1.2;color:#F5F6F8">A buying cycle you miss doesn't come back.</h3>
+          <p style="font-size:14.5px;color:#AEB4C0;margin-top:10px;text-wrap:pretty">B2B buyers research, compare, and shortlist long before they ever contact a vendor. If you're invisible in that window, you don't lose a click — you lose the entire deal to whoever was easier to find. And with buying cycles months or years apart, that revenue doesn't return. It compounds against you.</p>
+
+          <div style="display:flex;flex-direction:column;margin-top:18px">
+            <div style="display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-family:'Space Grotesk';font-weight:700;font-size:12px;color:#5B6270">1</span><div><div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;color:#7C8494">Invisible</div><div style="font-size:13px;color:#7C8494;margin-top:1px">The deal closes without you ever knowing it existed.</div></div></div>
+            <div style="display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-family:'Space Grotesk';font-weight:700;font-size:12px;color:#AEB4C0">2</span><div><div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;color:#D6DAE1">Discovered</div><div style="font-size:13px;color:#AEB4C0;margin-top:1px">You appear when buyers research — an option, not yet a contender.</div></div></div>
+            <div style="display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-family:'Space Grotesk';font-weight:700;font-size:12px;color:#D6DAE1">3</span><div><div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;color:#F5F6F8">Recognized</div><div style="font-size:13px;color:#AEB4C0;margin-top:1px">Buyers know your brand and trust your expertise.</div></div></div>
+            <div style="display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span style="font-family:'Space Grotesk';font-weight:700;font-size:12px;color:#F5F6F8">4</span><div><div style="font-family:'Space Grotesk';font-weight:600;font-size:15px;color:#F5F6F8">Considered</div><div style="font-size:13px;color:#AEB4C0;margin-top:1px">You make the final shortlist — in the room where it's decided.</div></div></div>
+            <div style="display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:baseline;padding:10px 0"><span style="font-family:'Space Grotesk';font-weight:700;font-size:12px;color:#F0A9CC">5</span><div><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><span style="font-family:'Space Grotesk';font-weight:600;font-size:15px;color:#F0A9CC">Chosen</span><span style="font-family:'Space Grotesk';font-weight:600;font-size:12.5px;color:#F0A9CC">Buyers contact you</span></div><div style="font-size:13px;color:#AEB4C0;margin-top:1px">Selected as the preferred vendor.</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="position:relative;margin-top:30px;padding:22px 24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px">
+        <span style="font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#F0A9CC">The insight</span>
+        <p style="font-size:15.5px;color:#F5F6F8;margin-top:8px;text-wrap:pretty">The goal isn't simply to rank higher in search results. It's to become <strong style="font-weight:600">visible, trusted, and considered</strong> wherever B2B buyers evaluate their options.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET PRESENCE FRAMEWORK -->
+  <section id="framework" style="padding:96px 0 40px;scroll-margin-top:80px">
+    <div style="max-width:720px;margin:0 auto;text-align:center">
+      <span style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#CA5995">Our framework</span>
+      <h2 style="font-size:38px;font-weight:700;margin-top:14px;text-wrap:balance">How We Build Market Presence</h2>
+      <p style="font-size:16.5px;color:#4A5265;margin-top:16px;text-wrap:pretty">Sustainable B2B growth doesn't come from isolated campaigns — it comes from strengthening the signals buyers use to evaluate you. Our approach combines four interconnected pillars that continuously compound your visibility, credibility, and competitive position.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:0.92fr 1.08fr;gap:56px;align-items:stretch;margin-top:56px">
+
+      <!-- LEFT: living constellation (dark) -->
+      <div style="background:radial-gradient(120% 100% at 30% 0%,#252E40,#161C28);border-radius:24px;padding:40px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <div style="position:relative;width:100%;max-width:370px;aspect-ratio:1/1">
+        <svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0">
+          <circle cx="50" cy="50" r="43" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="1" vector-effect="non-scaling-stroke"></circle>
+          <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1" stroke-dasharray="1.5 4" vector-effect="non-scaling-stroke" style="transform-origin:50% 50%;animation:fwspin 46s linear infinite"></circle>
+        </svg>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1">
+          <line x1="50" y1="50" x2="50" y2="8" vector-effect="non-scaling-stroke" style="{{ lineAuth }}"></line>
+          <line x1="50" y1="50" x2="8" y2="50" vector-effect="non-scaling-stroke" style="{{ lineVis }}"></line>
+          <line x1="50" y1="50" x2="92" y2="50" vector-effect="non-scaling-stroke" style="{{ lineTrust }}"></line>
+          <line x1="50" y1="50" x2="50" y2="92" vector-effect="non-scaling-stroke" style="{{ lineDem }}"></line>
+        </svg>
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 50% 32%,#ffffff,#F5F6FA);border:1.5px solid #E4E7EC;box-shadow:0 22px 50px -20px rgba(29,36,51,.32);display:grid;place-items:center;text-align:center;z-index:3">
+          <div><div style="font-size:9.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#B2B8C2">The core</div><div style="font-family:'Space Grotesk';font-weight:700;font-size:17px;color:#1D2433;line-height:1.14;margin-top:4px">Market<br>Presence</div></div>
+        </div>
+        <div style="position:absolute;left:50%;top:8%;transform:translate(-50%,-50%);z-index:2">
+          <div style="{{ nodeGrpAuth }}" onMouseEnter="{{ setAuth }}" onMouseLeave="{{ clearActive }}">
+            <div style="{{ nodeAuth }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"></path></svg></div>
+            <span style="font-family:'Space Grotesk';font-weight:600;font-size:13px;color:#E4E8F0;white-space:nowrap">Authority</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:8%;top:50%;transform:translate(-50%,-50%);z-index:2">
+          <div style="{{ nodeGrpVis }}" onMouseEnter="{{ setVis }}" onMouseLeave="{{ clearActive }}">
+            <div style="{{ nodeVis }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></div>
+            <span style="font-family:'Space Grotesk';font-weight:600;font-size:13px;color:#E4E8F0;white-space:nowrap">Visibility</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:92%;top:50%;transform:translate(-50%,-50%);z-index:2">
+          <div style="{{ nodeGrpTrust }}" onMouseEnter="{{ setTrust }}" onMouseLeave="{{ clearActive }}">
+            <div style="{{ nodeTrust }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+            <span style="font-family:'Space Grotesk';font-weight:600;font-size:13px;color:#E4E8F0;white-space:nowrap">Trust</span>
+          </div>
+        </div>
+        <div style="position:absolute;left:50%;top:92%;transform:translate(-50%,-50%);z-index:2">
+          <div style="{{ nodeGrpDem }}" onMouseEnter="{{ setDem }}" onMouseLeave="{{ clearActive }}">
+            <div style="{{ nodeDem }}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+            <span style="font-family:'Space Grotesk';font-weight:600;font-size:12.5px;color:#E4E8F0;line-height:1.2;text-align:center">Demand<br>Intelligence</span>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: pillar index -->
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <div style="display:flex;flex-direction:column">
+        <div style="{{ rowVis }}" onMouseEnter="{{ setVis }}" onMouseLeave="{{ clearActive }}">
+          <span style="{{ numVis }}">01</span>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <h3 style="font-size:17px;font-weight:600">Visibility</h3>
+            </div>
+            <p style="color:#5A6172;margin-top:7px;font-size:14px;line-height:1.6;max-width:450px">Be present where buyers begin their research — search engines, AI assistants, and the industry publications where B2B journeys start.</p>
+          </div>
+        </div>
+        <div style="{{ rowAuth }}" onMouseEnter="{{ setAuth }}" onMouseLeave="{{ clearActive }}">
+          <span style="{{ numAuth }}">02</span>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"></path></svg>
+              <h3 style="font-size:17px;font-weight:600">Authority</h3>
+            </div>
+            <p style="color:#5A6172;margin-top:7px;font-size:14px;line-height:1.6;max-width:450px">Build expertise buyers can verify through valuable content, research, industry insights, and strong digital credibility.</p>
+          </div>
+        </div>
+        <div style="{{ rowTrust }}" onMouseEnter="{{ setTrust }}" onMouseLeave="{{ clearActive }}">
+          <span style="{{ numTrust }}">03</span>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></svg>
+              <h3 style="font-size:17px;font-weight:600">Trust</h3>
+            </div>
+            <p style="color:#5A6172;margin-top:7px;font-size:14px;line-height:1.6;max-width:450px">Reduce buying uncertainty with proof, consistency, and technical depth that help decision-makers feel confident.</p>
+          </div>
+        </div>
+        <div style="{{ rowDem }}" onMouseEnter="{{ setDem }}" onMouseLeave="{{ clearActive }}">
+          <span style="{{ numDem }}">04</span>
+          <div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+              <h3 style="font-size:17px;font-weight:600">Demand Intelligence</h3>
+            </div>
+            <p style="color:#5A6172;margin-top:7px;font-size:14px;line-height:1.6;max-width:450px">Continuously learn from buyer behaviour, search trends, and market signals to improve future visibility.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM: services strengthen presence -->
+    
+  </section>
+
+  <!-- THE QUESTIONS WE ASK (intelligence dashboard) -->
+  <section id="questions" style="padding:88px 0 40px;scroll-margin-top:80px">
+    <div style="position:relative;background:radial-gradient(130% 110% at 20% 0%,#232C3E,#12171F);border-radius:26px;padding:60px 56px 56px;overflow:hidden">
+      <div style="position:absolute;top:30px;right:36px;font-family:'Space Grotesk';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6B7488">Diagnosis, not assumptions</div>
+      <div style="max-width:760px;margin-bottom:44px">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#E58DBB">How we begin</span>
+        <h2 style="font-size:34px;font-weight:700;margin-top:14px;text-wrap:balance;color:#F4F6FA">The Questions We Ask Before We Recommend Anything</h2>
+        <p style="font-size:16px;color:#A8B0C0;margin-top:16px;text-wrap:pretty">We believe better strategies begin with better questions. Before discussing SEO, content, or digital marketing, we first seek to understand why your business isn't being discovered, trusted, or considered by the right buyers.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <sc-for list="{{ qc }}" as="item" hint-placeholder-count="6">
+          <div style="border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:24px;background:rgba(255,255,255,.03);cursor:default;transition:all .22s ease;{{ item.hl }}" onMouseEnter="{{ item.on }}" onMouseLeave="{{ clearQ }}">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E58DBB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ item.d }}"></path></svg>
+              <span style="font-family:'Space Grotesk';font-size:11px;font-weight:600;letter-spacing:.14em;color:#6B7488">Q-{{ item.n }}</span>
+            </div>
+            <h3 style="font-size:15.5px;font-weight:600;color:#EAECF2;line-height:1.42;margin-top:18px">{{ item.q }}</h3>
+            <p style="overflow:hidden;max-height:0;opacity:0;font-size:13px;color:#98A1B4;line-height:1.55;transition:all .3s ease;{{ item.insHl }}">{{ item.ins }}</p>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:44px;border-radius:16px;background:#F5F6F8;padding:46px 48px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'Space Grotesk';font-weight:700;font-size:36px;color:#1D2433;letter-spacing:-.02em;line-height:1.05">We don't start with <span style="color:#CA5995">SEO.</span></div>
+        <div style="font-size:16.5px;color:#5A6172;max-width:660px">We start by understanding why buyers aren't discovering your business.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+  <section id="services" style="padding:96px 0 40px;scroll-margin-top:80px">
+    <div style="max-width:760px;margin-bottom:52px">
+      <span style="font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#CA5995">Capabilities</span>
+      <h2 style="font-size:38px;font-weight:700;margin-top:14px;text-wrap:balance">Capabilities That Build Market Presence</h2>
+      <p style="font-size:16.5px;color:#4A5265;margin-top:18px;text-wrap:pretty">Every B2B company has different growth objectives, but every successful digital strategy is built on the same foundation — being discoverable, credible, and trusted wherever buyers evaluate solutions. Our capabilities are designed to strengthen every stage of your digital market presence.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <sc-for list="{{ caps }}" as="item" hint-placeholder-count="9">
+        <div style="position:relative;background:#fff;border:1px solid #E7E9EE;border-radius:16px;padding:28px 26px;display:flex;flex-direction:column;height:100%;transition:all .24s ease;{{ item.hl }}" onMouseEnter="{{ item.on }}" onMouseLeave="{{ clearCap }}">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+            <div style="width:42px;height:42px;border-radius:11px;background:#FBF1F7;display:grid;place-items:center;transition:all .24s ease;{{ item.ic }}">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#CA5995" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ item.d }}"></path></svg>
+            </div>
+            <span style="font-family:'Space Grotesk';font-size:11px;font-weight:600;letter-spacing:.14em;color:#C2C8D2">{{ item.n }}</span>
+          </div>
+          <h3 style="font-size:18px;font-weight:600;line-height:1.3">{{ item.title }}</h3>
+          <p style="color:#5A6172;margin-top:9px;font-size:14px;line-height:1.6">{{ item.desc }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:16px">
+            <sc-for list="{{ item.chips }}" as="kw" hint-placeholder-count="3">
+              <span style="font-size:11.5px;font-family:'Space Grotesk';font-weight:500;line-height:1.35;white-space:nowrap;color:#78808F;background:#F4F5F8;border:1px solid #ECEEF2;padding:5px 11px;border-radius:20px;transition:all .24s ease;{{ item.chip }}">{{ kw }}</span>
+            </sc-for>
+          </div>
+          <div style="overflow:hidden;max-height:0;opacity:0;transition:all .3s ease;{{ item.lm }}">
+            <a href="#cta" style="font-family:'Space Grotesk';font-weight:600;font-size:13.5px;color:#CA5995;display:inline-flex;align-items:center;gap:7px;margin-top:18px">Learn more<span>→</span></a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" style="padding:70px 0 96px;scroll-margin-top:80px">
+    <div style="border:1px solid #F2D2E2;background:linear-gradient(135deg,#FBEDF4,#E8F7F8);border-radius:26px;padding:64px 52px;text-align:center;position:relative;overflow:hidden">
+      <h2 style="font-size:44px;font-weight:700;max-width:820px;margin:0 auto;text-wrap:balance;line-height:1.1">Every Day You're Either Becoming More Visible, or Your Competitors Are</h2>
+      <p style="font-size:19px;color:#4A5265;margin-top:20px;max-width:640px;margin-left:auto;margin-right:auto;text-wrap:pretty">Digital visibility isn't static. Every article, AI answer, search result, and industry mention influences who buyers notice first. Let's make sure your business stays ahead.</p>
+      <a href="#" style="display:inline-block;font-family:'Space Grotesk';font-weight:600;font-size:17px;color:#06342C;background:#00E0BA;padding:17px 36px;border-radius:12px;margin-top:32px;box-shadow:0 14px 32px rgba(0,224,186,.34);transition:.15s" style-hover="background:#00C4A2;transform:translateY(-1px)">Talk to a Strategy Consultant</a>
+      <div style="font-size:13.5px;color:#6B7280;margin-top:16px">45-minute call · Free · No commitment</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer style="border-top:1px solid #E7E9EE;background:#fff">
+  <div style="max-width:1240px;margin:0 auto;padding:48px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="uploads/LOGO-GINLIC.svg" alt="GINLIC" style="height:49px;display:block">
+      <span style="color:#9CA3AF;font-size:14px">B2B growth, done in the open.</span>
+    </div>
+    <div style="display:flex;gap:28px;font-size:14.5px;font-weight:500">
+      <a href="#services" style="color:#3D4457">Services</a>
+      <a href="#process" style="color:#3D4457">How we work</a>
+      <a href="#insights" style="color:#3D4457">Insights</a>
+      <a href="#cta" style="color:#3D4457">Contact</a>
+    </div>
+  </div>
+  <div style="border-top:1px solid #EFF1F4"><div style="max-width:1240px;margin:0 auto;padding:18px 32px;font-size:13px;color:#9CA3AF">© 2026 GINLIC. All rights reserved.</div></div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: null, hq: null, hs: null };
+  renderVals() {
+    const A = this.state.active;
+    const on = k => A === k;
+    const dim = k => A !== null && A !== k;
+    const set = k => () => this.setState({ active: k });
+    const clear = () => this.setState({ active: null });
+    const row = k => `display:grid;grid-template-columns:40px 1fr;gap:20px;align-items:start;padding:20px 18px;border-top:1px solid #ECEEF2;border-radius:12px;cursor:default;background:${on(k)?'#FBF1F7':'transparent'};box-shadow:${on(k)?'inset 3px 0 0 #CA5995':'inset 3px 0 0 transparent'};opacity:${dim(k)?'.5':'1'};transition:all .22s ease`;
+    const num = k => `font-family:'Space Grotesk';font-weight:700;font-size:22px;line-height:1;color:${on(k)?'#CA5995':'#C9CFDA'};transition:color .22s ease;padding-top:3px`;
+    const nodeGrp = k => `display:flex;flex-direction:column;align-items:center;gap:9px;cursor:default;opacity:${dim(k)?'.4':'1'};transition:opacity .22s ease`;
+    const node = k => `width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid ${on(k)?'#CA5995':'#E7E9EE'};box-shadow:${on(k)?'0 14px 30px -10px rgba(202,89,149,.5)':'0 6px 16px -8px rgba(29,36,51,.18)'};transform:scale(${on(k)?'1.1':'1'});transition:all .22s ease`;
+    const line = k => `stroke:${on(k)?'#CA5995':'rgba(255,255,255,.28)'};stroke-width:${on(k)?'2':'1.25'};opacity:${dim(k)?'.35':'1'};transition:all .2s ease`;
+    const QS = [
+      { n: '01', q: 'Can your ideal buyers actually find you?', ins: 'Gaps in search and AI answers quietly remove you from the consideration set.', d: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20.5 20.5 16 16' },
+      { n: '02', q: 'If they find you, do they immediately understand your expertise?', ins: 'Clarity of positioning decides whether a visit becomes genuine interest.', d: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.9 1 .9 1.6h5.2c0-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z' },
+      { n: '03', q: 'Would they trust your business enough to shortlist you?', ins: 'Trust signals decide who makes the shortlist before a conversation begins.', d: 'M12 3 5 6v5c0 4 3 6.6 7 8 4-1.4 7-4 7-8V6zM9 11.5l2 2 4-4' },
+      { n: '04', q: 'What digital evidence supports your claims?', ins: 'Proof \u2014 data, cases, credentials \u2014 converts assertion into credibility.', d: 'M7 3h7l5 5v13H7zM14 3v6h6' },
+      { n: '05', q: 'Where are competitors becoming more visible than you?', ins: 'Share of visibility shifts continuously; blind spots compound in silence.', d: 'M3 17 10 10l4 4 7-7M15 7h6v6' },
+      { n: '06', q: 'Which buying-stage questions remain unanswered?', ins: 'Unanswered questions send buyers to whoever answers them first.', d: 'M4 4h16v12H8l-4 4z' },
+    ];
+    const hq = this.state.hq;
+    const qc = QS.map((it, i) => ({ ...it,
+      on: () => this.setState({ hq: i }),
+      hl: hq === i ? 'border-color:rgba(202,89,149,.65);background:rgba(202,89,149,.1);' : (hq != null ? 'opacity:.45;' : ''),
+      insHl: hq === i ? 'opacity:1;max-height:64px;margin-top:12px;' : '' }));
+    const clearQ = () => this.setState({ hq: null });
+    const CAPS = [
+      { n: 'C-01', title: 'B2B SEO Strategy', desc: 'Helping B2B companies build long-term organic visibility aligned with complex buying journeys.', chips: ['B2B SEO Agency', 'B2B SEO Strategy'], d: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20.5 20.5 16 16' },
+      { n: 'C-02', title: 'Technical SEO', desc: 'Improve crawlability, indexability, website performance, and technical health for a stronger search foundation.', chips: ['Technical SEO Services', 'Technical SEO Audit', 'Core Web Vitals', 'Schema Markup'], d: 'M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM12 2v3M12 19v3M22 12h-3M5 12H2M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1M18.4 18.4l-2.1-2.1M7.7 7.7 5.6 5.6' },
+      { n: 'C-03', title: 'Enterprise SEO', desc: 'Scale SEO across large websites, multiple business units, international markets, and thousands of pages.', chips: ['Enterprise SEO', 'Enterprise SEO Agency', 'International SEO'], d: 'M3 21h18M6 21V8l6-4 6 4v13M10 21v-4h4v4' },
+      { n: 'C-04', title: 'AI Search Optimization', desc: 'Increase discoverability within AI-powered search experiences and answer engines.', chips: ['AI Search Optimization', 'Generative Engine Optimization (GEO)', 'Answer Engine Optimization (AEO)', 'LLM Optimization', 'AI Visibility'], d: 'M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9zM19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z' },
+      { n: 'C-05', title: 'B2B Content Strategy', desc: 'Develop authoritative content that educates buyers throughout the research and evaluation process.', chips: ['B2B Content Marketing', 'SEO Content Strategy', 'Topic Clusters', 'Topical Authority'], d: 'M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2zM19 3v18M8 8h7M8 12h7' },
+      { n: 'C-06', title: 'Thought Leadership', desc: 'Position your organization as an industry authority through research-driven content and expert insights.', chips: ['Thought Leadership Marketing', 'Research Content', 'Executive Content'], d: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.5.4.9 1 .9 1.6h5.2c0-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z' },
+      { n: 'C-07', title: 'Digital PR & Authority Building', desc: 'Strengthen online credibility through editorial coverage, digital PR, and authoritative backlinks.', chips: ['Digital PR', 'Editorial Link Building', 'Brand Mentions', 'Authority Building'], d: 'M4 9v6h4l6 4V5L8 9zM18.5 8a5 5 0 0 1 0 8' },
+      { n: 'C-08', title: 'Website Experience & CRO', desc: 'Improve user experience and conversion pathways so visibility translates into business opportunities.', chips: ['Conversion Rate Optimization', 'Website Optimization', 'UX Optimization'], d: 'M3 4h18v12H3zM8 20h8M12 16v4M8 10l3 3 5-5' },
+      { n: 'C-09', title: 'Search Intelligence & Analytics', desc: 'Measure visibility, identify opportunities, benchmark competitors, and continuously improve strategy.', chips: ['SEO Analytics', 'Competitor Analysis', 'Search Intelligence', 'Performance Reporting'], d: 'M3 3v18h18M8 16v2M13 11v7M18 7v11' },
+    ];
+    const hs = this.state.hs;
+    const caps = CAPS.map((it, i) => ({ ...it,
+      on: () => this.setState({ hs: i }),
+      hl: hs === i ? 'border-color:rgba(202,89,149,.45);box-shadow:0 24px 54px -26px rgba(202,89,149,.4);transform:translateY(-4px);' : (hs != null ? 'opacity:.62;' : ''),
+      ic: hs === i ? 'background:#F7DBEA;' : '',
+      chip: hs === i ? 'border-color:#F2CFE1;color:#B4437E;background:#FBF1F7;' : '',
+      lm: hs === i ? 'opacity:1;max-height:44px;' : '' }));
+    const clearCap = () => this.setState({ hs: null });
+    return {
+      setVis: set('vis'), setAuth: set('auth'), setTrust: set('trust'), setDem: set('dem'), clearActive: clear,
+      rowVis: row('vis'), rowAuth: row('auth'), rowTrust: row('trust'), rowDem: row('dem'),
+      numVis: num('vis'), numAuth: num('auth'), numTrust: num('trust'), numDem: num('dem'),
+      nodeGrpVis: nodeGrp('vis'), nodeGrpAuth: nodeGrp('auth'), nodeGrpTrust: nodeGrp('trust'), nodeGrpDem: nodeGrp('dem'),
+      nodeVis: node('vis'), nodeAuth: node('auth'), nodeTrust: node('trust'), nodeDem: node('dem'),
+      lineVis: line('vis'), lineAuth: line('auth'), lineTrust: line('trust'), lineDem: line('dem'),
+      qc, clearQ,
+      caps, clearCap,
+    };
+  }
+}
+</script>
+</body>
+</html>
